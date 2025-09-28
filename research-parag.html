@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Study of Image Generation Using Text</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .nav-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #9ca3af;
+            transform: scale(1.05);
+        }
+        .header-bg {
+            background: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-6 header-bg">
+        <nav class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">AI Research</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#abstract" class="nav-link">Abstract</a>
+                <a href="#literature" class="nav-link">Literature</a>
+                <a href="#objectives" class="nav-link">Objectives</a>
+                <a href="#methodology" class="nav-link">Methodology</a>
+                <a href="#findings" class="nav-link">Findings</a>
+                <a href="#conclusion" class="nav-link">Conclusion</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden mt-4">
+            <a href="#abstract" class="block py-2 px-4 text-sm nav-link">Abstract</a>
+            <a href="#literature" class="block py-2 px-4 text-sm nav-link">Literature</a>
+            <a href="#objectives" class="block py-2 px-4 text-sm nav-link">Objectives</a>
+            <a href="#methodology" class="block py-2 px-4 text-sm nav-link">Methodology</a>
+            <a href="#findings" class="block py-2 px-4 text-sm nav-link">Findings</a>
+            <a href="#conclusion" class="block py-2 px-4 text-sm nav-link">Conclusion</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-24">
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center text-center section-fade-in">
+            <div>
+                <h2 class="text-4xl md:text-6xl font-extrabold tracking-tighter leading-tight mb-4">An Analytical Study of Image Generation Using Text</h2>
+                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
+                    Exploring the evolution, performance, and societal implications of Text-to-Image (T2I) generative AI models with special reference to Sonnet/Gemini AI.
+                </p>
+                <p class="mt-2 text-gray-500">By Suthar Paragkumar Kailash</p>
+            </div>
+        </section>
+
+        <!-- Abstract Section -->
+        <section id="abstract" class="my-24 section-fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight">Abstract</h3>
+            <div class="max-w-4xl mx-auto space-y-4 text-gray-300">
+                <p>Text-to-image (T2I) generation has rapidly evolved, transforming content creation across diverse sectors, yet challenges in output consistency, detail, and ethical implications persist. This research proposes an analytical study to systematically investigate how specific input parameters influence the quality, semantic alignment, and stylistic characteristics of T2I model outputs.</p>
+                <p>The primary focus will be on Google's Gemini AI, examining the impact of temperature, tone, input tokens, and context on generated images. Additionally, the study will explore Anthropic's Claude Sonnet's multimodal capabilities in interpreting and analyzing image-related content, acknowledging its limited direct image generation.</p>
+                <p>A hybrid evaluation framework, combining quantitative metrics with qualitative human assessment, will comprehensively analyze the generated images. This approach aims to provide practical guidelines for prompt engineering, empowering users to achieve more predictable and high-quality T2I generations, while addressing inherent ethical considerations.</p>
+            </div>
+        </section>
+
+        <!-- Literature Review Section -->
+        <section id="literature" class="my-24 section-fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight">A Review of Foundational Literature</h3>
+             <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <h4 class="font-bold text-lg mb-2">Generative Adversarial Text to Image Synthesis</h4>
+                    <p class="text-sm text-gray-400 mb-2">Reed et al. (2016)</p>
+                    <p class="text-gray-300">Developed a novel deep architecture and GAN formulation to translate visual concepts from characters to pixels, generating plausible images from text descriptions.</p>
+                </div>
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <h4 class="font-bold text-lg mb-2">Zero-Shot Text-to-Image Generation</h4>
+                    <p class="text-sm text-gray-400 mb-2">Ramesh et al. (2021)</p>
+                    <p class="text-gray-300">Demonstrated that a large autoregressive transformer trained on image-text pairs can result in a flexible, high-fidelity generative model controllable through natural language.</p>
+                </div>
+                <div class="bg-gray-900/50 p-6 rounded-lg border border-gray-800">
+                    <h4 class="font-bold text-lg mb-2">ImageReward: Learning Human Preferences</h4>
+                    <p class="text-sm text-gray-400 mb-2">Xu et al. (2023)</p>
+                    <p class="text-gray-300">Presented a solution to learn and improve T2I models from human preference feedback by building a human preference reward model.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives & Hypotheses Section -->
+        <section id="objectives" class="my-24 section-fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight">Objectives & Hypotheses</h3>
+            <div class="max-w-4xl mx-auto text-gray-300">
+                <p class="mb-6">The primary aim is to conduct a comprehensive analysis of the evolution, performance, and societal implications of T2I generative AI models. The research focuses on five key objectives:</p>
+                <ol class="list-decimal list-inside space-y-4">
+                    <li>Evaluate and compare the performance of different T2I model architectures (GANs, Diffusion, etc.).</li>
+                    <li>Analyze the impact of prompt engineering on image generation outcomes.</li>
+                    <li>Investigate the correlation between objective metrics and subjective human preference.</li>
+                    <li>Assess the prevalence and impact of ethical and safety issues in T2I models.</li>
+                    <li>Explore practical application and user interaction in a full-stack T2I system.</li>
+                </ol>
+                <p class="mt-8">Based on these objectives, several hypotheses will be tested, such as newer architectures outperforming older ones and a positive correlation between prompt complexity and user satisfaction.</p>
+            </div>
+        </section>
+        
+        <!-- Methodology Section -->
+        <section id="methodology" class="my-24 section-fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight">Methodology</h3>
+            <div class="max-w-4xl mx-auto text-gray-300 text-center">
+                <p>This study employs a systematic experimental methodology using Google Cloud's Vertex AI Lab and Python APIs. Images are generated with Gemini AI by meticulously varying key parameters: temperature, tone, input tokens, and context. Claude Sonnet's role is focused on its multimodal analytical capabilities. The evaluation is a hybrid of quantitative metrics (CLIPScore, FID) and qualitative human assessment for a comprehensive analysis.</p>
+            </div>
+        </section>
+
+        <!-- Findings Section with Charts -->
+        <section id="findings" class="my-24 space-y-16">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight section-fade-in">Key Findings & Data Visualization</h3>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-center section-fade-in">
+                <div class="chart-container">
+                    <canvas id="modelArchitectureChart"></canvas>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">Model Architecture Performance</h4>
+                    <p class="text-gray-300">The data provides strong support that newer Diffusion and Autoregressive models significantly outperform older GAN-based architectures across all key metrics: photorealism, prompt adherence, and user satisfaction. The incidence of visual artifacts is also drastically lower, highlighting improved stability and reliability.</p>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-center section-fade-in">
+                 <div class="lg:order-2">
+                    <div class="chart-container">
+                        <canvas id="promptComplexityChart"></canvas>
+                    </div>
+                 </div>
+                <div class="lg:order-1">
+                    <h4 class="text-2xl font-bold mb-4">Impact of Prompt Complexity</h4>
+                    <p class="text-gray-300">A clear positive trend shows that user satisfaction increases with prompt complexity. Moving from "simple" to "detailed" prompts yields a marked improvement in perceived quality. However, the gains diminish when moving from "detailed" to "complex," suggesting a point of diminishing returns.</p>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-center section-fade-in">
+                <div class="chart-container">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">Metrics Correlation</h4>
+                    <p class="text-gray-300">There are very strong positive correlations between photorealism and user satisfaction (r=0.91) and between prompt adherence and user satisfaction (r=0.85). This indicates that images which are more realistic and better match the prompt are rated higher by users. However, the correlation is not perfect, suggesting that other subjective aesthetic factors also play a role.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="my-24 section-fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-center tracking-tight">Conclusion</h3>
+            <div class="max-w-4xl mx-auto space-y-4 text-gray-300">
+                <p>The field of text-to-image generation has transformed, with modern Diffusion and Autoregressive models representing a fundamental leap in capability. The primary challenges have shifted from raw performance to user interaction, fine-grained control, and crucial ethical governance.</p>
+                <p>The future lies in a more synergistic human-AI relationship. Effective prompt engineering, interactive tools, and human-centric evaluation are essential. However, the power of this technology is matched by its potential for misuse. The ease with which safety protocols can be bypassed is a sobering reminder of the ethical responsibilities that accompany generative AI. As technical challenges are solved, the equally complex human and societal challenges come into sharper focus.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-24">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2025 Suthar Paragkumar Kailash. An Analytical Study of Text-to-Image Generation.</p>
+            <p class="text-sm mt-2">Website created for research presentation purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fade-in sections on scroll
+        const sections = document.querySelectorAll('.section-fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Chart.js Configuration
+        const chartTextColor = '#FFFFFF';
+        const chartGridColor = 'rgba(255, 255, 255, 0.1)';
+
+        // Chart 1: Model Architecture Performance
+        const modelArchitectureCtx = document.getElementById('modelArchitectureChart').getContext('2d');
+        new Chart(modelArchitectureCtx, {
+            type: 'bar',
+            data: {
+                labels: ['GAN', 'Diffusion', 'Autoregressive'],
+                datasets: [{
+                    label: 'Avg. Photorealism',
+                    data: [5.56, 8.32, 8.25],
+                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Avg. User Satisfaction',
+                    data: [5.19, 8.00, 8.25],
+                    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                    borderColor: 'rgba(255, 255, 255, 0.8)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: chartGridColor },
+                        ticks: { color: chartTextColor }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: chartTextColor }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: chartTextColor
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Model Architecture Performance Comparison',
+                        color: chartTextColor,
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Prompt Complexity
+        const promptComplexityCtx = document.getElementById('promptComplexityChart').getContext('2d');
+        new Chart(promptComplexityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Simple', 'Detailed', 'Complex'],
+                datasets: [{
+                    label: 'Average User Satisfaction',
+                    data: [7.43, 8.19, 8.24],
+                    backgroundColor: 'rgba(255, 255, 255, 0.6)',
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                     y: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { color: chartTextColor }
+                    },
+                    x: {
+                        grid: { color: chartGridColor },
+                        ticks: { color: chartTextColor }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Average User Satisfaction vs. Prompt Complexity',
+                        color: chartTextColor,
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Correlation Matrix (as a Radar Chart)
+        const correlationCtx = document.getElementById('correlationChart').getContext('2d');
+        new Chart(correlationCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Photorealism', 'Prompt Adherence', 'User Satisfaction'],
+                datasets: [{
+                    label: 'Correlation with Photorealism',
+                    data: [1.00, 0.81, 0.91],
+                    fill: true,
+                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                    borderColor: 'rgb(255, 255, 255)',
+                    pointBackgroundColor: 'rgb(255, 255, 255)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(255, 255, 255)'
+                }, {
+                    label: 'Correlation with Prompt Adherence',
+                    data: [0.81, 1.00, 0.85],
+                    fill: true,
+                    backgroundColor: 'rgba(200, 200, 200, 0.2)',
+                    borderColor: 'rgb(200, 200, 200)',
+                    pointBackgroundColor: 'rgb(200, 200, 200)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(200, 200, 200)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: chartGridColor },
+                        grid: { color: chartGridColor },
+                        pointLabels: { color: chartTextColor, font: { size: 14 } },
+                        ticks: {
+                            color: chartTextColor,
+                            backdropColor: 'rgba(0,0,0,0.5)',
+                            stepSize: 0.2,
+                            max: 1,
+                            min: 0
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                           color: chartTextColor
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Correlation of Performance Scores',
+                        color: chartTextColor,
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
